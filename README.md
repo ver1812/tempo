@@ -8,12 +8,14 @@ No login, tracking or API required.
 Use Node 24 and npm. Run `npm ci`, then `npm run dev`. For a production preview run `npm run build` and `npm run preview`.
 Run `npm test` for unit tests. After building, `node smoke.mjs` uses installed Chrome locally or Playwright Chromium with CI=true. The smoke test needs port 4173.
 
-## Cloudflare Pages
+## Cloudflare Workers with Static Assets
 
-Connect ver1812/tempo using Git integration. Production branch main, build command
-`npm run build`, build output directory `dist`, root at repository root, NODE_VERSION=24.
-Enable PR previews. After DNS migration, add tempo.vighneshsadvilkar.com under Custom domains.
-Keep the portfolio and its DNS independent. GitHub Actions verifies the app, Pages deploys it.
+Workers Builds watches `main` in `ver1812/tempo`. From the repository root, Cloudflare runs
+`npm run build` followed by `npx wrangler deploy --name tempo --assets ./dist`.
+Only the built static files are published. GitHub Actions verifies changes separately.
+
+After the DNS migration, attach `tempo.vighneshsadvilkar.com` as a custom domain on the
+`tempo` Worker. Install the PWA from the permanent domain for daily use.
 
 ## Everyday use
 
