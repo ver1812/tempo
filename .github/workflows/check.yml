@@ -12,3 +12,5 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm test && npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node smoke.mjs
