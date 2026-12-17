@@ -73,7 +73,7 @@ function App() {
   function fullscreen() {
     if (full) {
       expand(false);
-      if (document.fullscreenElement) document.exitFullscreen();
+      if (document.fullscreenElement) void document.exitFullscreen();
     } else {
       expand(true);
       document.documentElement.requestFullscreen?.().catch(() => {});
@@ -168,7 +168,7 @@ function App() {
       try {
         current = await navigator.wakeLock.request("screen");
         if (stop) {
-          current.release();
+          await current.release();
           return;
         }
         lock("Screen awake");
@@ -180,11 +180,11 @@ function App() {
       }
     }
     lock("");
-    request();
+    void request();
     document.addEventListener("visibilitychange", request);
     return () => {
       stop = true;
-      current?.release();
+      void current?.release();
       document.removeEventListener("visibilitychange", request);
     };
   }, [keep]);

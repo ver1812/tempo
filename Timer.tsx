@@ -19,7 +19,7 @@ export function activate() {
     "Notification" in window &&
     Notification.permission === "default"
   )
-    Notification.requestPermission();
+    Notification.requestPermission().catch(() => set({ notify: false }));
 }
 export function Countdown({
   now,
@@ -110,7 +110,7 @@ export function Countdown({
               placeholder="Timer name"
               defaultValue={t.label}
             />
-            <button>Set</button>
+            <button type="submit">Set</button>
           </form>
         ) : (
           <>
@@ -283,7 +283,7 @@ export function Alert() {
         ).catch(() =>
           set({ error: "Audio unavailable. Check your sound permissions." }),
         );
-      ring();
+      void ring();
       interval = window.setInterval(ring, s.repeat * 1000);
       if (
         s.notify &&
@@ -295,7 +295,7 @@ export function Alert() {
           const n = new Notification(t.phase + " complete", { tag: t.id });
           n.onclick = () => window.focus();
         } catch {
-          navigator.serviceWorker?.ready.then((r) =>
+          void navigator.serviceWorker?.ready.then((r) =>
             r.showNotification(t.phase + " complete", { tag: t.id }),
           );
         }
@@ -305,8 +305,8 @@ export function Alert() {
       });
     };
     if (!mute) {
-      if (navigator.locks) navigator.locks.request("tempo-alarm", own);
-      else own();
+      if (navigator.locks) void navigator.locks.request("tempo-alarm", own);
+      else void own();
     }
     return () => {
       stopped = true;

@@ -30,7 +30,9 @@ export function Settings({
           onChange={(e) => {
             set({ [k]: e.target.checked });
             if (k === "notify" && e.target.checked && "Notification" in window)
-              Notification.requestPermission();
+              Notification.requestPermission().catch(() =>
+                set({ notify: false }),
+              );
           }}
         />
       </label>

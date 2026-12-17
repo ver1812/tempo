@@ -20,7 +20,6 @@ try {
       .then(() => document.fonts.ready)
       .then(() => true),
   );
-  await p.screenshot({ path: "/tmp/tempo-home.png" });
   await click("Timer");
   await click("05:00");
   await p.getByLabel("Minutes", { exact: true }).fill("0");
@@ -52,7 +51,6 @@ try {
   await click("World clock");
   await p.getByLabel("Find a city").fill("Paris");
   await p.getByText("+ Paris", { exact: false }).first().click();
-  await p.screenshot({ path: "/tmp/tempo-world.png" });
   assert(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   );
@@ -60,7 +58,6 @@ try {
   await p.context().setOffline(true);
   await p.reload();
   await p.locator(".face").waitFor();
-  await p.screenshot({ path: "/tmp/tempo-mobile.png" });
   assert.deepEqual(errors, []);
   console.log(
     "Passed timer recovery, alarm, focus, laps, city search, mobile and offline reload",
